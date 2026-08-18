@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tereré · A Tradição que Refresca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        :root {
+            --verde-erva: #2d6a4f;
+            --verde-claro: #409f7a;
+            --verde-folha: #52b788;
+            --verde-pastel: #b7e4c7;
+            --marrom-terra: #6b4e3a;
+            --marrom-claro: #a68a6b;
+            --bege: #f0ebe3;
+            --branco: #fcfaf7;
+            --ambra: #d4a373;
+            --ouro: #c78a4b;
+            --sombra: rgba(45, 106, 79, 0.15);
+            --radius: 20px;
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-titulo: 'Playfair Display', serif;
+            --font-texto: 'Inter', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-texto);
+            background-color: var(--bege);
+            color: #2d2a24;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-family: var(--font-titulo);
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 700;
+            color: var(--verde-erva);
+            text-align: center;
+            margin-bottom: 0.4rem;
+            position: relative;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--marrom-terra);
+            opacity: 0.8;
+            margin-bottom: 2.8rem;
+            font-weight: 300;
+        }
+
+        .section-sub::after {
+            content: '✦';
+            display: block;
+            margin: 0.6rem auto 0;
+            color: var(--ambra);
+            font-size: 1.4rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            background: rgba(252, 250, 247, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-titulo);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--verde-erva);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--ambra);
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            color: var(--marrom-terra);
+            transition: color 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: var(--verde-erva);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus-visible::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-erva);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--verde-erva);
+            border-radius: 4px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.60) 0%, rgba(107, 78, 58, 0.50) 100%), #6b4e3a;
+            color: var(--branco);
+            isolation: isolate;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            background: var(--ambra);
+            color: var(--branco);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: var(--font-titulo);
+            font-size: clamp(2.8rem, 10vw, 5.2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 0.75em;
+            background: var(--ambra);
+            margin-left: 4px;
+            vertical-align: text-bottom;
+            animation: piscar 0.9s step-end infinite;
+        }
+
+        @keyframes piscar {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 560px;
+            margin: 0.8rem auto 2rem;
+            opacity: 0.95;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--ambra);
+            color: var(--branco);
+            padding: 0.9rem 2.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 8px 24px rgba(212, 163, 115, 0.35);
+        }
+
+        .hero-cta:hover {
+            background: var(--ouro);
+            transform: translateY(-3px);
+        }
+
+        .timeline-section {
+            padding: 80px 0 60px;
+            background: var(--branco);
+            overflow: hidden;
+        }
+
+        .timeline-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 1.2rem 0 2.4rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+            scrollbar-width: thin;
+            scrollbar-color: var(--verde-erva) var(--verde-pastel);
+        }
+
+        .timeline-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: var(--verde-pastel);
+            border-radius: 12px;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: var(--verde-erva);
+            border-radius: 12px;
+        }
+
+        .timeline-item {
+            flex: 0 0 260px;
+            max-width: 280px;
+            scroll-snap-align: start;
+            background: var(--bege);
+            border-radius: var(--radius);
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 8px 28px var(--sombra);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid var(--verde-erva);
+            position: relative;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(45, 106, 79, 0.18);
+        }
+
+        .timeline-item .ano {
+            font-family: var(--font-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--verde-erva);
+            line-height: 1.2;
+        }
+
+        .timeline-item .rotulo {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ambra);
+            font-weight: 600;
+            margin: 0.2rem 0 0.4rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            color: var(--marrom-terra);
+        }
+
+        .preparo-section {
+            padding: 80px 0;
+            background: var(--bege);
+        }
+
+        .preparo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .preparo-card {
+            background: var(--branco);
+            border-radius: var(--radius);
+            padding: 2rem 1.2rem 1.6rem;
+            text-align: center;
+            box-shadow: 0 6px 24px var(--sombra);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s;
+            cursor: default;
+            position: relative;
+            border: 1px solid transparent;
+        }
+
+        .preparo-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 44px rgba(45, 106, 79, 0.20);
+            border-color: var(--verde-claro);
+        }
+
+        .preparo-card .icone {
+            font-size: 3.2rem;
+            color: var(--verde-erva);
+            margin-bottom: 0.4rem;
+        }
+
+        .preparo-card h4 {
+            font-family: var(--font-titulo);
+            font-size: 1.3rem;
+            color: var(--marrom-terra);
+        }
+
+        .preparo-card p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 0.4rem;
+        }
+
+        .passo-a-passo {
+            max-width: 720px;
+            margin: 2rem auto 0;
+            background: var(--branco);
+            border-radius: var(--radius);
+            padding: 2rem 2.4rem;
+            box-shadow: 0 6px 28px var(--sombra);
+        }
+
+        .passo-a-passo h4 {
+            font-family: var(--font-titulo);
+            color: var(--verde-erva);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .passo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .passo-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 12px;
+            background: var(--bege);
+            transition: background 0.3s, transform 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .passo-list li:hover {
+            background: var(--verde-pastel);
+            transform: translateX(6px);
+        }
+
+        .passo-list .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--verde-erva);
+            color: var(--branco);
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .galeria-section {
+            padding: 80px 0;
+            background: var(--branco);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .galeria-grid .img-wrap {
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 4px 16px var(--sombra);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            background: var(--verde-pastel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-erva);
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .galeria-grid .img-wrap:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 36px rgba(45, 106, 79, 0.25);
+        }
+
+        .galeria-grid .img-wrap .placeholder-icon {
+            font-size: 3rem;
+            color: var(--ambra);
+            margin-bottom: 0.5rem;
+        }
+
+        .galeria-grid .img-wrap .overlay-icon {
+            position: absolute;
+            inset: 0;
+            background: rgba(45, 106, 79, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: var(--branco);
+            font-size: 2rem;
+        }
+
+        .galeria-grid .img-wrap:hover .overlay-icon {
+            opacity: 1;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+        }
+
+        .lightbox .close-lb {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 2.8rem;
+            color: var(--branco);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .lightbox .close-lb:hover {
+            transform: rotate(90deg);
+        }
+
+        .curiosidades-section {
+            padding: 80px 0;
+            background: var(--bege);
+        }
+
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .flip-card {
+            perspective: 1200px;
+            height: 240px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.6rem;
+            text-align: center;
+            box-shadow: 0 6px 24px var(--sombra);
+        }
+
+        .flip-card-front {
+            background: var(--branco);
+            color: var(--verde-erva);
+            border: 2px solid var(--verde-pastel);
+        }
+
+        .flip-card-front i {
+            font-size: 3rem;
+            margin-bottom: 0.6rem;
+            color: var(--ambra);
+        }
+
+        .flip-card-front h4 {
+            font-family: var(--font-titulo);
+            font-size: 1.2rem;
+        }
+
+        .flip-card-back {
+            background: var(--verde-erva);
+            color: var(--branco);
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-back p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .flip-card-back .fonte {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.6rem;
+        }
+
+        footer {
+            background: var(--marrom-terra);
+            color: var(--bege);
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        footer .footer-brand {
+            font-family: var(--font-titulo);
+            font-size: 1.8rem;
+            color: var(--ambra);
+        }
+
+        footer p {
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer .creditos {
+            margin-top: 1.4rem;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.4rem;
+        }
+
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1rem 0 0;
+        }
+
+        footer .social-links a {
+            color: var(--bege);
+            font-size: 1.4rem;
+            transition: color 0.3s;
+        }
+
+        footer .social-links a:hover {
+            color: var(--ambra);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--branco);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 1.6rem;
+                box-shadow: -8px 0 40px rgba(0, 0, 0, 0.08);
+                transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+                font-size: 1.2rem;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: clamp(2.2rem, 8vw, 3.4rem);
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+
+            .timeline-item {
+                flex: 0 0 200px;
+                padding: 1.2rem;
+            }
+
+            .preparo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 100%;
+            }
+            .flip-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .flip-card {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .preparo-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            .galeria-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            .flip-grid {
+                grid-template-columns: 1fr;
+            }
+            .flip-card {
+                height: 180px;
+            }
+            .passo-a-passo {
+                padding: 1.4rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .nav-links {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+        <div class="container">
+            <a href="#hero" class="logo" aria-label="Tereré, página inicial">
+                <i class="fas fa-leaf"></i> Tereré
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="#timeline" role="menuitem">História</a></li>
+                <li role="none"><a href="#preparo" role="menuitem">Preparo</a></li>
+                <li role="none"><a href="#galeria" role="menuitem">Galeria</a></li>
+                <li role="none"><a href="#curiosidades" role="menuitem">Curiosidades</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-mountain"></i> Mato Grosso do Sul · Paraguai</span>
+            <h1 class="hero-title" id="typingTitle">
+                <span id="typingText"></span><span class="typing-cursor"></span>
+            </h1>
+            <p class="hero-desc">
+                Uma bebida ancestral que une tradição, terra e gente. Descubra a história
+                do tereré, patrimônio cultural sul-mato-grossense.
+            </p>
+            <a href="#timeline" class="hero-cta"><i class="fas fa-chevron-down"></i> Conheça a jornada</a>
+        </div>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title reveal">Linha do Tempo</h2>
+            <p class="section-sub reveal">A trajetória do tereré através dos séculos</p>
+            <div class="timeline-scroll reveal" id="timelineScroll">
+                <div class="timeline-item">
+                    <div class="ano">Séc. XVI</div>
+                    <div class="rotulo">Origem Guarani</div>
+                    <p>Os povos guarani já consumiam a erva-mate (ka'a) em rituais e como bebida medicinal, preparada com água fria.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="ano">Séc. XVII</div>
+                    <div class="rotulo">Chegada dos Espanhóis</div>
+                    <p>Colonos espanhóis e jesuítas adotam o hábito e difundem o consumo de erva-mate por todo o vice-reinado do Prata.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="ano">Séc. XIX</div>
+                    <div class="rotulo">Fronteira Brasil-Paraguai</div>
+                    <p>O tereré se consolida nas regiões de fronteira entre o Brasil (Mato Grosso) e o Paraguai, como símbolo de integração.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="ano">1977</div>
+                    <div class="rotulo">Mato Grosso do Sul</div>
+                    <p>Com a divisão do estado, o tereré se torna ainda mais identitário para os sul-mato-grossenses, presente no dia a dia.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="ano">2020</div>
+                    <div class="rotulo">Patrimônio Cultural</div>
+                    <p>O tereré é reconhecido como patrimônio cultural imaterial do Mato Grosso do Sul, celebrando sua importância histórica e social.</p>
+                </div>
+            </div>
+            <p style="text-align:center;font-size:0.85rem;color:var(--marrom-claro);margin-top:0.6rem;">
+                <i class="fas fa-arrows-alt-h"></i> Arraste para explorar
+            </p>
+        </div>
+    </section>
+
+    <section class="preparo-section" id="preparo">
+        <div class="container">
+            <h2 class="section-title reveal">Como Preparar</h2>
+            <p class="section-sub reveal">Os elementos essenciais do tereré</p>
+            <div class="preparo-grid">
+                <div class="preparo-card reveal">
+                    <div class="icone"><i class="fas fa-seedling"></i></div>
+                    <h4>Erva-mate</h4>
+                    <p>Folhas secas e moídas da <em>Ilex paraguariensis</em>, base do sabor e da tradição.</p>
+                </div>
+                <div class="preparo-card reveal">
+                    <div class="icone"><i class="fas fa-mug-saucer"></i></div>
+                    <h4>A Cuia</h4>
+                    <p>Recipiente tradicional, geralmente de cabaça, que mantém a erva e a bomba firmes.</p>
+                </div>
+                <div class="preparo-card reveal">
+                    <div class="icone"><i class="fas fa-wine-bottle"></i></div>
+                    <h4>A Bomba</h4>
+                    <p>Canudo de metal com filtro na extremidade, essencial para coar a infusão.</p>
+                </div>
+                <div class="preparo-card reveal">
+                    <div class="icone"><i class="fas fa-snowflake"></i></div>
+                    <h4>Água gelada</h4>
+                    <p>Diferente do chimarrão, o tereré é feito com água bem fria (ou suco), refrescante.</p>
+                </div>
+            </div>
+            <div class="passo-a-passo reveal">
+                <h4><i class="fas fa-hand-point-right" style="color:var(--ambra);"></i> Passo a passo</h4>
+                <ol class="passo-list">
+                    <li><span class="num">1</span> Coloque a erva-mate na cuia até cerca de ¾.</li>
+                    <li><span class="num">2</span> Incline a cuia e adicione água gelada (ou suco) aos poucos.</li>
+                    <li><span class="num">3</span> Insira a bomba, tampe com a mão e gire para acomodar.</li>
+                    <li><span class="num">4</span> Complete com água gelada e sirva com amigos!</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="galeria-section" id="galeria">
+        <div class="container">
+            <h2 class="section-title reveal">Galeria</h2>
+            <p class="section-sub reveal">Imagens que contam a cultura do tereré</p>
+            <div class="galeria-grid" id="galeriaGrid">
+                <div class="img-wrap reveal" data-src="receita-de-terere.webp">
+                    <div class="placeholder-icon"><i class="fas fa-image"></i></div>
+                    <span>Tereré tradicional</span>
+                    <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="img-wrap reveal" data-src="reino.jpeg">
+                    <div class="placeholder-icon"><i class="fas fa-image"></i></div>
+                    <span>Erva-mate</span>
+                    <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="curiosidades-section" id="curiosidades">
+        <div class="container">
+            <h2 class="section-title reveal">Curiosidades</h2>
+            <p class="section-sub reveal">Clique nos cards para virar e descobrir</p>
+            <div class="flip-grid">
+                <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-users"></i>
+                            <h4>Origem Guarani</h4>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>O termo "tereré" vem do guarani e significa "ruído" ou "zumbido", remetendo ao som da bomba.</p>
+                            <span class="fonte">Fonte: Atlas da Cultura</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h4>Patrimônio</h4>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>O tereré foi tombado como patrimônio cultural imaterial de Mato Grosso do Sul em 2020.</p>
+                            <span class="fonte">Fonte: FCMS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Erva-mate</h4>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>A erva-mate tem mais cafeína que o café e é rica em antioxidantes e vitaminas.</p>
+                            <span class="fonte">Fonte: Embrapa</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-temperature-low"></i>
+                            <h4>Água fria</h4>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Diferente do chimarrão (quente), o tereré é tradicionalmente servido com água gelada ou suco.</p>
+                            <span class="fonte">Fonte: Cultura MS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-brand"><i class="fas fa-leaf" style="color:var(--ambra);"></i> Tereré</div>
+            <p>A tradição que refresca e une gerações.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="creditos">
+                Projeto educacional sobre a cultura sul-mato-grossense e paraguaia.<br />
+                Imagens: a definir · Conteúdo: pesquisa histórica e cultural.
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+        <button class="close-lb" id="closeLb" aria-label="Fechar lightbox">&times;</button>
+        <img src="" alt="Imagem ampliada" id="lbImg" />
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const textEl = document.getElementById('typingText');
+            const fullText = 'Tereré: A Tradição que Refresca';
+            let charIndex = 0;
+
+            function typeEffect() {
+                if (charIndex < fullText.length) {
+                    textEl.textContent = fullText.substring(0, charIndex + 1);
+                    charIndex++;
+                    setTimeout(typeEffect, 80);
+                }
+            }
+            setTimeout(typeEffect, 400);
+
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', function() {
+                const expanded = this.getAttribute('aria-expanded') === 'true' ? false : true;
+                this.classList.toggle('active');
+                navLinks.classList.toggle('open');
+                this.setAttribute('aria-expanded', expanded);
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (navLinks.classList.contains('open')) {
+                    const isClickInside = navLinks.contains(e.target) || hamburger.contains(e.target);
+                    if (!isClickInside) {
+                        hamburger.classList.remove('active');
+                        navLinks.classList.remove('open');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -30px 0px'
+            });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lbImg');
+            const closeLb = document.getElementById('closeLb');
+
+            document.querySelectorAll('.img-wrap').forEach(wrap => {
+                wrap.addEventListener('click', function(e) {
+                    const src = this.getAttribute('data-src') || this.querySelector('img')?.src;
+                    if (src) {
+                        lbImg.src = src;
+                        lightbox.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            function fecharLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+                lbImg.src = '';
+            }
+            closeLb.addEventListener('click', fecharLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === this) fecharLightbox();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    fecharLightbox();
+                }
+            });
+
+            const timelineScroll = document.getElementById('timelineScroll');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            timelineScroll.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - timelineScroll.offsetLeft;
+                scrollLeft = timelineScroll.scrollLeft;
+                timelineScroll.style.cursor = 'grabbing';
+            });
+            timelineScroll.addEventListener('mouseleave', () => {
+                isDown = false;
+                timelineScroll.style.cursor = 'grab';
+            });
+            timelineScroll.addEventListener('mouseup', () => {
+                isDown = false;
+                timelineScroll.style.cursor = 'grab';
+            });
+            timelineScroll.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - timelineScroll.offsetLeft;
+                const walk = (x - startX) * 1.8;
+                timelineScroll.scrollLeft = scrollLeft - walk;
+            });
+
+        })();
+    </script>
+</body>
+</html>
